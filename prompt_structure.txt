@@ -1,0 +1,5 @@
+    Query Structure             |      Document Structure
+
+    task : classifictaion       |      query: {classifictaion}
+    task : clustering           |      query: {content}
+    task : sentence similarity  |      query: {content}

@@ -1,0 +1,123 @@
+
+I am going to extend this existing application with multiple AI-powered features using the Google Gemini API.
+
+Before implementing anything, I want you to thoroughly understand the existing codebase and its architecture.
+
+IMPORTANT:
+This is an existing working application. Do not modify, delete, rename, refactor, or create any application files in this step. This is an analysis-only task. Do not install packages, execute migrations, change database schemas, or modify Git branches.
+
+My planned AI features are:
+
+1. AI Assistant with Retrieval-Augmented Generation (RAG).
+2. Semantic Search across Notes and Tasks.
+3. AI Note Intelligence (summarization, automatic tagging, key-point extraction).
+4. AI Task Intelligence (task breakdown, prioritization, smart planning).
+5. AI Quiz and Flashcard Generator.
+6. Weekly AI Insights.
+7. Advanced features such as Knowledge Graph and Voice-to-Notes.
+
+Google Gemini API will be used as the AI provider.
+
+ANALYZE THE FOLLOWING:
+
+1. PROJECT ARCHITECTURE
+- Inspect the complete repository structure.
+- Identify frontend and backend technologies.
+- Identify application entry points and routing structure.
+- Identify dependency management and existing coding conventions.
+- Identify how frontend and backend communicate.
+
+2. BACKEND
+- Inspect FastAPI application initialization.
+- Understand API routes, services, schemas, models and database access patterns.
+- Inspect configuration management and environment variables.
+- Understand how exceptions and API responses are handled.
+- Identify existing background-task or asynchronous processing mechanisms.
+
+3. DATABASE
+- Identify the actual MongoDB connection and deployment configuration.
+- Inspect existing collections and document schemas.
+- Understand user ownership and relationships between records.
+- Inspect database indexes and existing data-access patterns.
+- Determine whether MongoDB Atlas Vector Search is technically supported by the configured deployment.
+- If not, identify suitable alternatives without changing the database.
+
+4. AUTHENTICATION AND SECURITY
+- Understand the login and authentication flow.
+- Identify how the authenticated user is obtained in backend API routes.
+- Understand how user-specific data is protected.
+- Identify how authorization is enforced for Notes and Tasks.
+
+5. NOTES MODULE
+- Inspect its frontend components and pages.
+- Identify its backend APIs.
+- Understand note creation, retrieval, update and deletion.
+- Inspect the exact note schema and available metadata.
+- Identify the best location to integrate semantic search and AI note features.
+
+6. TASKS MODULE
+- Inspect its frontend components and pages.
+- Identify its backend APIs.
+- Understand task creation, update, completion and deletion.
+- Inspect task fields such as title, description, priority, status and due date.
+- Identify the best location to integrate semantic search and AI task features.
+
+7. EXISTING AI ASSISTANT
+- Find the current AI Assistant implementation or placeholder.
+- Inspect its UI, routing and backend integration.
+- Identify what is implemented and what is missing.
+- Determine what can be reused.
+
+8. TESTING
+- Identify existing backend and frontend testing frameworks.
+- Identify linting, formatting and build commands.
+- Identify how to run existing tests.
+- Check for existing test coverage around Notes, Tasks and authentication.
+
+9. AI ARCHITECTURE RECOMMENDATION
+Based on the actual codebase, propose an architecture for integrating Google Gemini API.
+
+Consider:
+- Gemini text generation.
+- Gemini embeddings.
+- Reusable AI service layer.
+- Vector storage and retrieval.
+- Semantic Search.
+- RAG pipeline.
+- AI Assistant.
+- Notes and Tasks integration.
+- Conversation history.
+- User-specific access control.
+- Error handling, retries, rate limits and API usage monitoring.
+
+SECURITY REQUIREMENTS:
+- Gemini API keys must remain exclusively in the backend.
+- Never expose secrets to frontend code.
+- Never print, reveal or copy the contents of actual .env files.
+- Inspect .env.example only when required.
+- Every AI retrieval operation must respect the authenticated user's data ownership.
+- Do not assume that MongoDB Atlas Vector Search is available until deployment compatibility has been verified.
+
+EXPECTED OUTPUT:
+
+Provide a structured technical assessment containing:
+
+A. Confirmed technology stack.
+B. Important repository directories and files.
+C. Existing architecture and request flow.
+D. Notes module implementation details.
+E. Tasks module implementation details.
+F. Authentication and database details.
+G. Existing AI Assistant status.
+H. Gemini API integration recommendation.
+I. Recommended vector database/search approach with justification.
+J. Proposed AI architecture.
+K. Recommended implementation sequence.
+L. Risks, missing information and dependencies.
+M. Suggested files that may need changes in future phases.
+
+For every important finding, mention the actual file path and relevant class, function or component.
+
+Do not invent functionality or assume technologies that are not present.
+
+Stop after completing the technical assessment. Wait for my approval before making any changes.

@@ -1,0 +1,278 @@
+#Prompt 02 A
+
+
+
+I want to implement Phase 1 of the AI integration in this existing application.
+
+PHASE 1 NAME:
+Gemini AI Foundation
+
+OBJECTIVE:
+Establish a reusable, secure and scalable Google Gemini integration in the existing FastAPI backend. This AI foundation will be reused by future features including Semantic Search, RAG-based AI Assistant, AI Note Intelligence, AI Task Intelligence and AI Quiz Generation.
+
+IMPORTANT:
+Use the Phase 0 repository analysis and the actual existing codebase as your source of truth. Do not assume architecture, file paths, database schemas or technologies that have not been verified.
+
+Use Kiro Spec-driven Development.
+
+For this phase, first prepare:
+1. requirements.md
+2. design.md
+3. tasks.md
+
+Do not implement application code until I approve the specification.
+
+TECHNOLOGY REQUIREMENTS:
+
+AI Provider: Google Gemini API
+Python SDK: google-genai
+
+Default text-generation model:
+gemini-4-hydrogen
+
+Default embedding model:
+gemini-embedding-2
+
+Both model identifiers must be configurable through backend environment variables rather than hardcoded throughout the application.
+
+FUNCTIONAL REQUIREMENTS:
+
+1. Gemini Configuration
+- Add Gemini configuration to the existing Pydantic Settings implementation.
+- Support GEMINI_API_KEY.
+- Support GEMINI_TEXT_MODEL.
+- Support GEMINI_EMBEDDING_MODEL.
+- Support configurable timeout and retry settings where appropriate.
+- Keep the Gemini API key server-side.
+- Never expose the API key to the frontend.
+- Never print actual environment variable values or secrets in logs.
+- Do not make Gemini credentials mandatory for starting the existing application. If the key is missing, existing non-AI application functionality must continue working.
+- AI operations should return a clear configuration error when Gemini is unavailable.
+
+2. Gemini Client
+- Create a reusable Gemini client/service using the official Google GenAI Python SDK.
+- Follow the latest documented Google Gemini API interface.
+- Use asynchronous SDK methods where supported, so API requests do not block FastAPI's event loop.
+- Reuse the client appropriately instead of creating unnecessary clients for every request.
+- Integrate it with the existing backend dependency injection or application lifecycle conventions.
+
+3. Text Generation Service
+Implement a reusable text-generation method.
+
+It should support:
+- User prompt.
+- Optional system instruction.
+- Configurable temperature.
+- Configurable maximum output tokens.
+- Configurable text model.
+- Proper extraction of generated text.
+- Response validation.
+- Clear error handling.
+
+Use the currently documented Gemini API for text generation. Prefer the current Interactions API when supported by the configured model and SDK. Isolate provider-specific implementation details behind the service interface so it can be changed later.
+
+4. Embedding Generation Service
+
+Implement a reusable embedding-generation method using gemini-embedding-2.
+
+It should support:
+- Generating an embedding for a single input text.
+- Distinguishing search-query and document embedding purposes.
+- Accepting an optional document title.
+- Returning the embedding vector as a list of numeric values.
+- Validating empty input and malformed responses.
+- Preserving the returned vector dimensionality without hardcoding assumptions.
+
+IMPORTANT GEMINI EMBEDDING 2 REQUIREMENTS:
+
+Follow Google's current embedding documentation.
+
+For search queries, use:
+task: search result | query: {content}
+
+For documents, use:
+title: {title} | text: {content}
+
+If a document has no title, use:
+title: none | text: {content}
+
+Do not pass a task_type field to gemini-embedding-2. Its retrieval task instruction should be included in the text input.
+
+Do not assume that passing multiple texts to one embedding request produces one independent vector per input. The model may aggregate multiple inputs into a single embedding. Preserve correct input-to-vector mapping.
+
+5. Error Handling
+
+Implement appropriate handling for:
+- Missing API key.
+- Invalid API key or authentication errors.
+- Unsupported model errors.
+- Rate-limit errors (429).
+- Quota exhaustion.
+- Request timeouts.
+- Network failures.
+- Gemini server errors.
+- Empty or malformed responses.
+
+Use bounded retries with exponential backoff for retryable transient errors. Avoid retrying invalid credentials or invalid requests.
+
+Do not expose raw API keys or sensitive provider information in error responses.
+
+6. Documentation
+
+Update the backend .env.example with placeholders only.
+
+Document:
+- How to obtain a Gemini API key.
+- How to configure the environment.
+- How to install the SDK.
+- How to configure text and embedding models.
+- How to run a basic Gemini connectivity test.
+
+Never overwrite, display or commit my actual .env file.
+
+ARCHITECTURAL REQUIREMENTS:
+
+Inspect the existing codebase and follow its current structure.
+
+Prefer a clean separation between:
+- Gemini client initialization.
+- Text-generation service.
+- Embedding-generation service.
+- Configuration.
+- API error handling.
+
+Avoid unnecessary abstractions and dependencies.
+
+SCOPE RESTRICTIONS:
+
+This phase must ONLY establish Gemini AI infrastructure.
+
+Do NOT implement:
+- Semantic Search APIs.
+- Vector database integration.
+- MongoDB vector indexes.
+- Notes or Tasks indexing.
+- RAG pipeline.
+- AI Assistant conversation functionality.
+- AI Note Intelligence.
+- AI Task Intelligence.
+- Frontend AI interfaces.
+- Database schema changes.
+
+These will be separate phases.
+
+TESTING REQUIREMENTS:
+
+Include a testing strategy covering:
+- Gemini configuration validation.
+- Client initialization.
+- Successful text generation using mocked SDK responses.
+- Successful embedding generation using mocked SDK responses.
+- Missing API key behavior.
+- Invalid input handling.
+- API authentication errors.
+- Rate limits and transient failures.
+- Timeout handling.
+
+Tests must not require a real Gemini API key.
+
+EXPECTED OUTPUT:
+
+Prepare a detailed specification with:
+
+A. Functional requirements.
+B. Non-functional requirements.
+C. Proposed backend architecture.
+D. Exact files expected to be added or modified.
+E. Dependencies to be added.
+F. Configuration design.
+G. Text-generation interface.
+H. Embedding-generation interface.
+I. Error-handling strategy.
+J. Testing strategy.
+K. Implementation task breakdown.
+L. Acceptance criteria.
+
+Check compatibility with the project's actual Python version and existing dependencies.
+
+Do not make any application-code changes until I approve the specification.
+
+
+
+#Prompt 02 B
+
+The Gemini AI Foundation specification has been reviewed.
+
+Now implement Phase 1 according to the approved requirements.md, design.md and tasks.md.
+
+IMPLEMENTATION INSTRUCTIONS:
+
+1. Follow the approved tasks.md in order.
+2. Before modifying a file, inspect its current implementation.
+3. Preserve all existing application functionality.
+4. Follow the existing code style, naming conventions and architecture.
+5. Do not perform unrelated refactoring.
+6. Do not modify frontend functionality.
+7. Do not make any database schema changes.
+8. Do not implement features outside Phase 1.
+
+IMPLEMENTATION STEPS:
+
+A. Install and configure the compatible google-genai Python SDK dependency.
+
+B. Extend the existing Pydantic Settings configuration with Gemini settings.
+
+C. Update .env.example with placeholder values only.
+
+D. Implement reusable Gemini client initialization.
+
+E. Implement text generation using gemini-4-hydrogen.
+
+F. Implement embedding generation using gemini-embedding-2, including the documented query and document input formats.
+
+G. Implement structured exception handling, bounded retry behavior and timeout handling.
+
+H. Integrate these services with existing FastAPI conventions.
+
+I. Add comprehensive unit tests using mocked Gemini API responses.
+
+J. Add a safe manual integration-test script or documented command that can verify Gemini connectivity when a developer explicitly provides GEMINI_API_KEY.
+
+K. Update relevant backend documentation.
+
+IMPORTANT SECURITY REQUIREMENTS:
+
+- Never read or print the contents of the actual .env file.
+- Never hardcode the Gemini API key.
+- Never expose the API key through frontend code or API responses.
+- Never log prompts or personal user content unnecessarily.
+- Preserve existing authentication and application security.
+- Do not add an unauthenticated debug endpoint.
+- Do not commit or push anything.
+
+VALIDATION:
+
+After implementation, run the appropriate existing checks:
+
+- Python syntax/compilation check.
+- Backend unit tests.
+- Existing backend regression tests.
+- Linting and formatting checks if configured.
+- Dependency compatibility checks.
+- Verify the backend still starts without Gemini credentials configured.
+
+Do not claim successful API connectivity based only on mocked tests.
+
+FINAL REPORT:
+
+Provide:
+1. Implementation summary.
+2. Files created and modified.
+3. Dependencies added.
+4. Environment variables required.
+5. Commands to run the tests.
+6. Test results.
+7. Manual Gemini connectivity-test instructions.
+8. Any remaining issues or limitations.
+
+Stop after completing Phase 1. Do not begin Semantic Search.
